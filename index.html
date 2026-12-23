@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Une petite question ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: Arial, Helvetica, sans-serif; color: #482b38;
+      background: linear-gradient(135deg, #fff0f4, #ffe0eb 55%, #f8d9ff);
+    }
+    .card {
+      width: min(100%, 560px); padding: 42px 26px; text-align: center;
+      background: rgba(255,255,255,.9); border-radius: 28px;
+      box-shadow: 0 18px 55px rgba(122,48,82,.14);
+    }
+    .heart { font-size: 42px; margin-bottom: 14px; }
+    #message { min-height: 48px; margin: 0 auto 18px; color: #a04b70; font-size: 16px; line-height: 1.5; }
+    h1 { margin: 0 auto 30px; max-width: 460px; font-size: clamp(23px,5vw,32px); line-height: 1.35; color: #51283b; }
+    .buttons { min-height: 110px; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    button { border: 0; border-radius: 999px; padding: 15px 30px; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform .35s ease, opacity .35s ease; }
+    #yes { color: white; background: #e64f83; box-shadow: 0 8px 20px rgba(230,79,131,.25); }
+    #no { color: #75485a; background: #f4e8ed; }
+    .hidden { display: none !important; }
+    #success h1 { color: #d83f78; }
+    #success p { font-size: 18px; line-height: 1.6; }
+    @media(max-width:420px) { .card { padding: 34px 20px; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="question-screen">
+      <div class="heart">💗</div>
+      <p id="message" aria-live="polite">J'ai une petite question pour toi…</p>
+      <h1>2027 arrive à grand pas. tu peux stp être fidèle, ne pas me mentir et me laisser supprimer les meufs de ton tel?</h1>
+      <div class="buttons">
+        <button id="yes" type="button">Oui ❤️</button>
+        <button id="no" type="button">Non</button>
+      </div>
+    </section>
+    <section id="success" class="hidden" aria-live="polite">
+      <div class="heart">🥹💗</div>
+      <h1>Je savais que je pouvais compter sur toi !</h1>
+      <p>2027, on arrive avec de bonnes résolutions. ❤️</p>
+      <div class="heart">✨💕✨</div>
+    </section>
+  </main>
+  <script>
+    const messages = [
+      "Non, je suppose que c'était une erreur. je te repose la question:",
+      "Non, toussaint ne peut pas me faire ça. je te repose encore la même question:",
+      "Hmm, ton doigt a sûrement glissé. encore une fois",
+      "j'insiste fortement.",
+      "Promis, tu vas pas regretter.",
+      "Dernière chance de dire oui, je risque de te blesser sinn. 2027 arrive à grand pas."
+    ];
+
+    const questionScreen = document.getElementById("question-screen");
+    const successScreen = document.getElementById("success");
+    const message = document.getElementById("message");
+    const yesButton = document.getElementById("yes");
+    const noButton = document.getElementById("no");
+    let noCount = 0;
+
+    noButton.addEventListener("click", () => {
+      if (noCount >= messages.length) return;
+      message.textContent = messages[noCount];
+      noCount++;
+
+      const yesScale = 1 + noCount * 0.34;
+      const noScale = Math.max(0, 1 - noCount / messages.length);
+      yesButton.style.transform = `scale(${yesScale})`;
+      noButton.style.transform = `scale(${noScale})`;
+      noButton.style.opacity = String(noScale);
+
+      if (noCount === messages.length) {
+        noButton.classList.add("hidden");
+        yesButton.style.transform = "scale(2.6)";
+      }
+    });
+
+    yesButton.addEventListener("click", () => {
+      questionScreen.classList.add("hidden");
+      successScreen.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
